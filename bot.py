@@ -532,7 +532,10 @@ async def announce(ctx):
 
 @bot.command(pass_context=True)
 async def trendingyt(ctx,reg_code=None):
-    api_key = 'AIzaSyBrU-Oy-tg6jDdN49PdKep2nwUgwbvuqlM'
+    api_key = os.getenv("YOUTUBE_API_KEY")
+    if not api_key:
+        await ctx.send("YouTube API key is not configured")
+        return
     if reg_code is None:
         await ctx.send("Please input a region code")
     else:
